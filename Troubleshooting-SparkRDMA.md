@@ -11,3 +11,10 @@
     ```
     17/08/14 14:33:38 WARN RdmaChannel: RDMA channel org.apache.spark.shuffle.rdma.RdmaChannel@7608ffc9 oversubscription detected. RDMA send queue depth is too small. To improve performance, please set set spark.shuffle.io.rdmaSendDepth to a higher value (current depth: 1024
     ```
+* `Failed to bind. Make sure your NIC supports RDMA.` - add the following to `spark-env.sh`:
+```
+RDMA_INTERFACE="RDMA_INTERFACE_NAME"
+RDMA_IP=`ip addr show $RDMA_INTERFACE | grep "inet\b" | awk '{print $2}' | cut -d/ -f1`
+
+export SPARK_LOCAL_IP=$RDMA_IP
+```
