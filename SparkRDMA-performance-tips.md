@@ -2,6 +2,7 @@
 
     ```
     spark.shuffle.compress false
+    spark.shuffle.spill.compress    false
     ```
 
     By disabling compression, you will be able to reclaim precious CPU cycles that were previously used for data compression/decompression, and will also see additional performance benefits in the RDMA data transfer speeds. 
