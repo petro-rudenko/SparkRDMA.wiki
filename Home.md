@@ -6,7 +6,7 @@ RDMA is supported on various types of networks, such as traditional Ethernet wit
 
 SparkRDMA is build to provide the best performance out of the box.
 However, if one wishes to squeeze the most out of its installation, we provide multiple configuration properties to precisely tune SparkRDMA on a per-job basis.
-For more information on how to tune a system, please refer to guides offered in this wiki:
+For more information on how to tune a system, please refer to guides offered in this wiki and Mellanox community docs:
 * [Reference Deployment Guide for RDMA over Ethernet (RoCE) accelerated Apache Spark 2.2.0 over Mellanox 100 GbE Network](https://community.mellanox.com/docs/DOC-3068)
 * [Description of SparkRDMA's configuration properties](https://github.com/Mellanox/SparkRDMA/wiki/Configuration-Properties)
 * [Recommended performance tuning steps for Mellanox Network Adapters](https://github.com/Mellanox/SparkRDMA/wiki/Performance-Tuning-for-Mellanox-Adapters)
