@@ -1,7 +1,7 @@
 * Compression!  Spark enables compression as the default runtime option.  Using compression will result in smaller packet sizes to be sent between the nodes, but at the expense of having higher CPU utilization in order to compress the data.  Due to the high performance and low CPU overhead network properties of an RDMA network, it is recommended to disable compression when using SparkRDMA.  In your spark.conf file set:
 
     ```
-    spark.shuffle.compress false
+    spark.shuffle.compress          false
     spark.shuffle.spill.compress    false
     ```
 
