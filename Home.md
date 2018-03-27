@@ -12,3 +12,4 @@ For more information on how to tune a system, please refer to guides offered in 
 * [Recommended performance tuning steps for Mellanox Network Adapters](https://github.com/Mellanox/SparkRDMA/wiki/Performance-Tuning-for-Mellanox-Adapters)
 * [General performance tips](https://github.com/Mellanox/SparkRDMA/wiki/SparkRDMA-performance-tips)
 * [Troubleshooting guide](https://github.com/Mellanox/SparkRDMA/wiki/Troubleshooting-SparkRDMA)
+* [Running HiBench suite](https://github.com/Mellanox/SparkRDMA/wiki/Running-HiBench-with-SparkRDMA)
