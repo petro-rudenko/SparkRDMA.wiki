@@ -7,7 +7,8 @@
 |spark.shuffle.rdma.executorPort         | random/1025/65535 | Port the RDMA executor instances will listen on.
 |spark.shuffle.rdma.portMaxRetries       | 16/1/1000 | Maximum number of attempts to bind to an RDMA port before failing.  Each retry will increment the previously attempted port number by 1.  This value applies to both the RDMA driverPort and RDMA executorPort.
 |spark.shuffle.rdma.cpuList              | All CPUs/--/-- | The list of CPUs that should be used by the RDMA services for thread creation and event processing.  It is recommended to only use the CPU cores associated with the NUMA node that the Mellanox NIC is attached to.  The parameter should be specified as a comma separated list, but can also take a hyphenated range. Invalid syntax will result in reverting to the default value.  Examples: 1,3,5 or 1-5, or 1-4,10-12
-|spark.shuffle.rdma.useOdp               | true | On-Demand-Paging (ODP) is a technique to ease the memory registration. Applications do not need to pin down the underlying physical pages of the address space, and track the validity of the mappings. Rather, the HCA (Host Channel Adapter) requests the latest translations from the OS when pages are not present, and the OS invalidates translations which are no longer valid due to either non-present pages or mapping changes. [See more...](https://community.mellanox.com/docs/DOC-2898)
+|spark.shuffle.rdma.useOdp               | false | On-Demand-Paging (ODP) is a technique to ease the memory registration. Applications do not need to pin down the underlying physical pages of the address space, and track the validity of the mappings. Rather, the HCA (Host Channel Adapter) requests the latest translations from the OS when pages are not present, and the OS invalidates translations which are no longer valid due to either non-present pages or mapping changes. [See more...](https://community.mellanox.com/docs/DOC-2898)
+|spark.shuffle.rdma.maxAggPrealloc       | 0/0/10g | The amount of memory to preallocate for RDMA buffers 
 
 #### RDMA Queue Pair (QP) Properties
 | Property Name                          | Default/Min/Max | Description                                   |
@@ -27,11 +28,8 @@
 #### Shuffle Writer (Mapper) Properties
 | Property Name                          | Default/Min/Max | Description                                   |
 | :-------------                         | :-------------: | :-------------------------------------------- |
-|spark.shuffle.rdma.shuffleWriterMethod| Wrapper/--/-- | Shuffle Writer method. "Wrapper" reuses Spark's facilities, while "ChunkedPartitionAgg" (considered as beta) offers a more optimized method for increased performance on powerful systems.
-|spark.shuffle.rdma.shuffleWriteChunkSize| 128k/4k/128m | Size of the interim buffers used in the shuffle writer. Only relevant for "ChunkedPartitionAgg" writer method.
-|spark.shuffle.rdma.shuffleWriteFlushSize| 256k/4k/128m | Threshold size where chunks are flushed into storage.  Relevant only for "ChunkedPartitionAgg" writer method.
 |spark.shuffle.rdma.shuffleWriteBlockSize| 8m/4k/512m | The storage block size used for the shuffle writer.  When using "ChunkedPartitionAgg" writer method, it's the size of each memory buffer used to store ShuffleWrite data. In “Wrapper” mode, it's the size of each file mapping – e.g. a 120MB file is broken down into 8MB sized file mappings.
-|spark.shuffle.rdma.<br/>shuffleWriteMaxInMemoryStoragePerExecutor| 25g/0/10t | Maximum amount of memory allowed for in-memory storage.  Relevant only for "ChunkedPartitionAgg" writer method.
+
 
 #### Shuffle Reader (Reducer) Properties
 | Property Name                          | Default/Min/Max | Description                                   |
