@@ -1,7 +1,7 @@
 [HiBench](https://github.com/intel-hadoop/HiBench) is a big data benchmark suite.
 
-1. [Build HiBench.](https://github.com/intel-hadoop/HiBench/blob/master/docs/build-hibench.md)
-2. [Configure hadoop and spark](https://github.com/intel-hadoop/HiBench/blob/master/docs/run-sparkbench.md).
+1. [Build HiBench](https://github.com/intel-hadoop/HiBench/blob/master/docs/build-hibench.md)
+2. [Configure hadoop and spark](https://github.com/intel-hadoop/HiBench/blob/master/docs/run-sparkbench.md)
 3. Add to `spark.conf`:
 ```
 spark.driver.extraClassPath /PATH/TO/spark-rdma-2.0-for-spark-SPARK_VERSION-jar-with-dependencies.jar
