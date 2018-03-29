@@ -40,3 +40,6 @@ Type               Date          Time      Input_data_size      Duration(s)     
 ScalaSparkTerasort 2018-03-26    19:13:52  189000000000         79.931               2364539415            2364539415
 ScalaSparkTerasort 2018-03-26    19:17:13  189000000000         52.166               3623049495            3623049495
 ```
+13. Overall improvement:
+
+![](https://user-images.githubusercontent.com/1121987/37930913-cdc3591c-314c-11e8-9794-d30db5900751.png)
