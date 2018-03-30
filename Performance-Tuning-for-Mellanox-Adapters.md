@@ -28,14 +28,14 @@ drivers for your OS.
     RX:         on
     TX:         on
     ```
-
+More information can be found in the Mellanox community post: [Lossless RoCE Configuration for Linux Drivers in DSCP-Based QoS Mode](https://community.mellanox.com/docs/DOC-2881)
 * After enabling flow control on the adapters, it should also be done on the switch.  When using Mellanox switches you can run the following commands on individual ports, or provide a range:
 
     ```
     mellanox-switch [standalone: master] (config) # interface ethernet 1/1-1/32 flowcontrol receive on force
     mellanox-switch [standalone: master] (config) # interface ethernet 1/1-1/32 flowcontrol send on force
     ```
-
+More information can be found in the Mellanox community post: [Lossless RoCE Configuration for MLNX-OS Switches in DSCP-Based QoS Mode](https://community.mellanox.com/docs/DOC-3017)
 * You can validate the settings by running:
 
     `mellanox-switch [standalone: master] (config) # show running-config`
