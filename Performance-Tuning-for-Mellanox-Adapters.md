@@ -13,20 +13,20 @@ drivers for your OS.
     $ ethtool -a ens2
     Pause parameters for ens2:
     Autonegotiate:      off
-    RX:         off
-    TX:         off
+    RX:         on
+    TX:         on
     ```
 
-    If the RX and TX settings are turned off, then they should be enabled:
+    If the RX and TX settings are turned off, then they should be disabled:
 
     ```
-    $ ethtool -A ens2 rx on tx on
+    $ ethtool -A ens2 rx off tx off
 
     $ ethtool -a ens2
     Pause parameters for ens2:
     Autonegotiate:      off
-    RX:         on
-    TX:         on
+    RX:         off
+    TX:         off
     ```
 More information can be found in the Mellanox community post: [Lossless RoCE Configuration for Linux Drivers in DSCP-Based QoS Mode](https://community.mellanox.com/docs/DOC-2881)
 * After enabling flow control on the adapters, it should also be done on the switch.  When using Mellanox switches you can run the following commands on individual ports, or provide a range:
@@ -116,31 +116,8 @@ which will cause performance degradation.  Running mlnx\_tune requires superuser
 
     Mellanox Technologies - System Report
 
-    Operation System Status
-    RH7.2
-    3.10.0-327.el7.x86_64
-
-    CPU Status
-    Intel Intel(R) Xeon(R) CPU E5-2683 v4 @ 2.10GHz N/A
-    OK: Frequency 2599.98MHz
-
-    Hyper Threading Status
-    INACTIVE
-
-    IRQ Balancer Status
-    ACTIVE
-
-    Firewall Status
-    NOT PRESENT
-    IP table Status
-    INACTIVE
-    IPv6 table Status
-    INACTIVE
-
-    Driver Status
-    OK: MLNX_OFED_LINUX-3.4-2.1.8.0 (OFED-3.4-2.1.8)
-
-    ConnectX-4 Device Status on PCI 03:00.0
+  
+    ConnectX-5 Device Status on PCI 03:00.0
     FW version 12.18.2000
     OK: PCI Width x16
     OK: PCI Speed 8GT/s
